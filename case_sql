@@ -1,0 +1,21 @@
+CREATE TABLE Students (
+    Student_ID INT,
+    Name VARCHAR(30),
+    Marks INT
+);
+
+INSERT INTO Students VALUES
+(1,'Alice',92),
+(2,'Bob',68),
+(3,'Charlie',45);
+
+SELECT
+    Name,
+    Marks,
+    CASE
+        WHEN Marks >= 90 THEN 'A'
+        WHEN Marks >= 75 THEN 'B'
+        WHEN Marks >= 50 THEN 'C'
+        ELSE 'Fail'
+    END AS Grade
+FROM Students;
